@@ -1,0 +1,25 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css"><style>.frame{width:1280px;height:640px;padding:64px 72px}
+.frame{display:grid;grid-template-columns:1.25fr 1fr;gap:56px;align-items:center}
+h1{font:800 60px/1.04 Inter;letter-spacing:-.035em;margin:22px 0 20px}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--sonnet),var(--fable));-webkit-background-clip:text;color:transparent}
+p.sub{font:400 21px/1.45 Inter;color:var(--text-secondary);max-width:560px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+.stat{padding:36px 36px 30px;position:relative}
+.big{font:700 92px/1 'JetBrains Mono';letter-spacing:-.04em;margin:14px 0 10px}
+.lbl{font:500 18px/1.4 Inter}.note{font:400 14px/1.5 Inter;color:var(--text-secondary);margin-top:10px}
+.badge{position:absolute;top:22px;right:22px;font:600 12px 'JetBrains Mono';color:#0b0c0e;background:var(--haiku);padding:5px 9px;border-radius:6px}
+.row{display:flex;justify-content:space-between;font:500 13px 'JetBrains Mono';color:var(--text-secondary);margin:18px 0 5px}.row b{color:var(--text-primary);font-weight:500}
+.bar{height:14px;border-radius:4px}
+</style></head><body><div class="frame"><div>
+<div class="eyebrow">blender-safe-render</div>
+<h1>Kill Blender <em>12 times</em>.<br>Lose zero frames.</h1>
+<p class="sub">Long renders as resumable image-sequence chunks: crash recovery, stall watchdog, VRAM wait and a low-memory fallback.</p>
+<div class="chips"><span class="chip"><span class="dot" style="background:var(--haiku)"></span>resume <small>0 missing</small></span>
+<span class="chip"><span class="dot" style="background:var(--sonnet)"></span>watchdog <small>stall kill</small></span>
+<span class="chip"><span class="dot" style="background:var(--fable)"></span>--chaos <small>crash test</small></span></div></div>
+<div class="card stat"><span class="badge">MEASURED</span>
+<div class="eyebrow">3 runs · 48 frames · real Blender</div>
+<div class="big">+16%</div><div class="lbl">mean wall-clock cost of 4 kills per run</div>
+<div class="row"><span>clean run</span><b>84 s</b></div><div class="bar" style="background:var(--opus);width:87%"></div>
+<div class="row"><span>with 4 kills (mean)</span><b>97 s</b></div><div class="bar" style="background:var(--sonnet);width:100%"></div>
+<div class="note">Cycles CPU demo scene, 48 frames. Reproduce: <span class="mono" style="color:var(--text-primary)">python analysis/bench.py</span></div></div></div></body></html>

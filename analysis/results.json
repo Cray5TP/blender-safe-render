@@ -1,0 +1,107 @@
+{
+ "frames": 48,
+ "chunk": 8,
+ "scene": "examples/demo_scene.py, Cycles CPU, 96 samples, 640x360",
+ "blender": "Blender 5.3.0",
+ "cpu": "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD",
+ "clean": [
+  {
+   "rc": 0,
+   "wall_s": 81.2,
+   "frames_on_disk": 48,
+   "missing": [],
+   "duplicate_frames": 0,
+   "kills": 0,
+   "kill_after_s": [],
+   "bad_frames_removed": 0,
+   "blender_launches": 6,
+   "profiles": [
+    "normal"
+   ]
+  },
+  {
+   "rc": 0,
+   "wall_s": 86.0,
+   "frames_on_disk": 48,
+   "missing": [],
+   "duplicate_frames": 0,
+   "kills": 0,
+   "kill_after_s": [],
+   "bad_frames_removed": 0,
+   "blender_launches": 6,
+   "profiles": [
+    "normal"
+   ]
+  }
+ ],
+ "chaos": [
+  {
+   "rc": 0,
+   "wall_s": 100.1,
+   "frames_on_disk": 48,
+   "missing": [],
+   "duplicate_frames": 0,
+   "kills": 4,
+   "kill_after_s": [
+    3.16,
+    7.97,
+    7.41,
+    3.97
+   ],
+   "bad_frames_removed": 4,
+   "blender_launches": 9,
+   "profiles": [
+    "normal"
+   ],
+   "identical_to_clean": 0,
+   "overhead_s": 16.5,
+   "overhead_pct": 19.7
+  },
+  {
+   "rc": 0,
+   "wall_s": 96.6,
+   "frames_on_disk": 48,
+   "missing": [],
+   "duplicate_frames": 0,
+   "kills": 4,
+   "kill_after_s": [
+    8.7,
+    8.65,
+    2.63,
+    2.82
+   ],
+   "bad_frames_removed": 4,
+   "blender_launches": 9,
+   "profiles": [
+    "normal"
+   ],
+   "identical_to_clean": 0,
+   "overhead_s": 13.0,
+   "overhead_pct": 15.6
+  },
+  {
+   "rc": 0,
+   "wall_s": 93.2,
+   "frames_on_disk": 48,
+   "missing": [],
+   "duplicate_frames": 0,
+   "kills": 4,
+   "kill_after_s": [
+    3.86,
+    5.92,
+    4.75,
+    6.33
+   ],
+   "bad_frames_removed": 4,
+   "blender_launches": 9,
+   "profiles": [
+    "normal"
+   ],
+   "identical_to_clean": 0,
+   "overhead_s": 9.6,
+   "overhead_pct": 11.5
+  }
+ ],
+ "clean_wall_mean_s": 83.6,
+ "clean_runs_identical_to_each_other": 0
+}

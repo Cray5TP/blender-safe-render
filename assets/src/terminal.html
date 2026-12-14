@@ -1,0 +1,36 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css">
+<style>
+.frame{width:960px;height:600px;padding:28px}
+.win{height:100%;display:flex;flex-direction:column;overflow:hidden}
+.bar{height:38px;display:flex;align-items:center;gap:8px;padding:0 14px;border-bottom:1px solid var(--line)}
+.bar i{width:12px;height:12px;border-radius:50%;background:#3a3a3a}
+.bar span{margin-left:10px;font:500 12px 'JetBrains Mono';color:var(--text-tertiary)}
+pre{flex:1;padding:18px 20px;font:400 12px/1.55 'JetBrains Mono';color:#cfcfcf;white-space:pre-wrap;word-break:break-all;overflow:hidden}
+.p{color:var(--haiku)} .c{color:var(--text-primary)} .d{color:var(--text-tertiary)} .o{color:var(--sonnet);font-weight:700} .b{color:var(--opus);font-weight:700}
+.cur{display:inline-block;width:8px;height:16px;background:#cfcfcf;vertical-align:-3px}
+</style></head><body><div class="frame"><div class="card win">
+<div class="bar"><i></i><i></i><i></i><span>blender-safe-render — bash</span></div><pre id="t"></pre></div></div>
+<script>
+const L=[
+ ["cmd","python safe_render.py --build examples/demo_scene.py --out out --end 48 --chunk 8 --engine CYCLES --device CPU --chaos 9 --chaos-kills 2 --chaos-seed 5"],
+ ["out","chaos_kill           after_s=6.45\nchunk_end            chunk=[1, 8] profile=normal secs=8.4\nremoved_bad_frames   frames=[6]\nchaos_kill           after_s=7.26\nchunk_end            chunk=[6, 13] profile=normal secs=8.3\nremoved_bad_frames   frames=[11]\nchunk_end            chunk=[11, 18] profile=normal secs=12.5\nchunk_end            chunk=[19, 26] profile=normal secs=14.6\nchunk_end            chunk=[27, 34] profile=normal secs=14.2\nchunk_end            chunk=[35, 42] profile=normal secs=12.5\nchunk_end            chunk=[43, 48] profile=normal secs=10.4\nsummary              done=48 total=48 missing=[] secs=84.8"],
+ ["cmd","python -m pytest -q"],
+ ["out","<span class='d'>..................</span>\n<span class='o'>18 passed</span> in 3.26s"],
+];
+const CPS=110, PAUSE=0.7;
+const plan=[];let t0=0.5;
+for(const [k,s] of L){ if(k=="cmd"){plan.push([k,s,t0,t0+s.length/CPS]);t0+=s.length/CPS+0.35;} else {plan.push([k,s,t0,t0]);t0+=PAUSE+ (s.split("\n").length>4?4.5:0.3);} }
+function esc(x){return x.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function render(t){
+  let h="",typing=false;
+  for(const [k,s,a,b] of plan){
+    if(t<a) break;
+    if(k=="cmd"){const n=Math.min(s.length,Math.floor((t-a)*CPS)); h+=`<span class='p'>$</span> <span class='c'>${esc(s.slice(0,n))}</span>`; if(n<s.length){typing=true;break;} h+="\n";}
+    else h+=s+"\n";
+  }
+  if(!typing) h+=`<span class='p'>$</span> `;
+  h+=`<span class="cur" style="opacity:${typing||Math.floor(t*2)%2==0?1:0}"></span>`;
+  document.getElementById('t').innerHTML=h;
+}
+render(0);
+</script></body></html>

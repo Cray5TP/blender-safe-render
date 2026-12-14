@@ -1,0 +1,15 @@
+[project]
+name = "blender-safe-render"
+version = "0.1.0"
+description = "Render long Blender jobs as image sequences in chunks: resume after crashes, stall watchdog, VRAM wait, low-memory and CPU fallback, crash-injection test mode"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Cray5TP" }]
+requires-python = ">=3.9"
+dependencies = []  # Pillow is optional: it enables the all-black-frame check
+
+[project.urls]
+Homepage = "https://github.com/Cray5TP/blender-safe-render"
+
+[tool.setuptools]
+py-modules = ["safe_render"]
