@@ -20,6 +20,12 @@
 
 <p align="center"><img src="assets/demo.gif" alt="2번 죽은 렌더에서 살아남은 48프레임 데모" width="60%"><br><sub>두 번 죽인 렌더(<code>--chaos</code>)가 끝까지 만든 데모 장면 48프레임이에요. 코드로만 만든 장면이라 외부 자료가 없어요.</sub></p>
 
+## 전후 비교
+
+<p align="center"><img src="assets/before-after.png" alt="전후 비교" width="100%"></p>
+
+같은 24프레임 장면을 두 번 렌더했어요. 왼쪽은 중간에 한 번 죽은 일반 `blender -a`, 오른쪽은 일부러 2번 죽인 `safe_render.py`로 프레임이 모두 남았어요. 둘 다 실제 Blender 실행이고 `python analysis/before_after.py --blender <blender 경로>`로 만들어요.
+
 ## 🤔 왜 만들었나요
 
 5시간째에 죽는 6시간짜리 렌더(드라이버 리셋, 메모리 부족, 멈춤)는 밤샘을 날리는 흔한 이유예요. mp4로 바로 렌더하면 한 번 죽을 때 파일이 깨지고요. `safe_render.py`는 PNG 프레임을 묶음(chunk) 단위로 렌더해서, 다시 시작해도 빠진 프레임부터 이어가요.

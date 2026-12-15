@@ -1,0 +1,116 @@
+"""Before/after for safe_render.py: a plain `blender -a` render that dies half way vs safe_render.py with 2 forced kills.
+
+  python analysis/before_after.py --blender /path/to/blender      (24 frames, 240 px, CPU, about a minute)
+"""
+import os
+import subprocess
+import sys
+import tempfile
+import time
+import textwrap
+from pathlib import Path
+
+import matplotlib
+from PIL import Image, ImageDraw, ImageFont
+
+W, PAD, PH = 1600, 40, 620  # canvas width, padding, panel image height
+BG, PANEL, FG, DIM = (24, 24, 27), (39, 39, 42), (244, 244, 245), (161, 161, 170)
+
+
+def _font(size, bold=False):
+    name = "DejaVuSans-Bold.ttf" if bold else "DejaVuSans.ttf"
+    return ImageFont.truetype(str(Path(matplotlib.get_data_path()) / "fonts" / "ttf" / name), size)
+
+
+def grid(imgs, cols=2, w=380, h=300):
+    """Tile images into a grid of cells (each fitted into w x h on white)."""
+    rows = -(-len(imgs) // cols)
+    g = Image.new("RGB", (cols * w, rows * h), "white")
+    for i, im in enumerate(imgs):
+        im = im.convert("RGB")
+        im.thumbnail((w - 8, h - 8))
+        g.paste(im, ((i % cols) * w + (w - im.width) // 2, (i // cols) * h + (h - im.height) // 2))
+    return g
+
+
+def compose(before, after, cap_before, cap_after, out):
+    """Two labelled panels on a dark background, a short caption under each."""
+    pw = (W - 3 * PAD) // 2
+    ims = []
+    for im in (before, after):
+        im = im.convert("RGB")
+        im.thumbnail((pw - 24, PH - 24))
+        ims.append(im)
+    ph = max(im.height for im in ims) + 24
+    canvas = Image.new("RGB", (W, PAD + 70 + ph + 120), BG)
+    d = ImageDraw.Draw(canvas)
+    for k, (im, label, cap, col) in enumerate(zip(ims, ("Before", "After"), (cap_before, cap_after),
+                                                  ((239, 120, 70), (52, 211, 153)))):
+        x = PAD + k * (pw + PAD)
+        d.text((x, PAD), label, font=_font(34, True), fill=col)
+        d.rounded_rectangle((x, PAD + 70, x + pw, PAD + 70 + ph), 12, fill=PANEL)
+        canvas.paste(im, (x + (pw - im.width) // 2, PAD + 70 + (ph - im.height) // 2))
+        d.multiline_text((x, PAD + 70 + ph + 18), "\n".join(textwrap.wrap(cap, 62)), font=_font(19), fill=DIM, spacing=6)
+    Path(out).parent.mkdir(parents=True, exist_ok=True)
+    canvas.save(out)
+
+ROOT = Path(__file__).resolve().parents[1]
+N, COLS, CELL = 24, 6, (120, 68)
+
+
+def strip(folder):
+    """Tile the frames; a missing frame is an empty red-outlined cell."""
+    rows = -(-N // COLS)
+    g = Image.new("RGB", (COLS * CELL[0], rows * CELL[1]), (24, 24, 27))
+    d = ImageDraw.Draw(g)
+    for i in range(N):
+        x, y = (i % COLS) * CELL[0], (i // COLS) * CELL[1]
+        f = Path(folder) / f"f_{i + 1:04d}.png"
+        try:
+            im = Image.open(f).convert("RGB").resize((CELL[0] - 6, CELL[1] - 6))
+            g.paste(im, (x + 3, y + 3))
+        except Exception:  # missing or truncated file
+            d.rectangle((x + 3, y + 3, x + CELL[0] - 4, y + CELL[1] - 4), outline=(220, 60, 60), width=2)
+            d.text((x + 28, y + 25), "missing", font=_font(13), fill=(220, 60, 60))
+    return g
+
+
+def count(folder):
+    n = 0
+    for i in range(N):
+        f = Path(folder) / f"f_{i + 1:04d}.png"
+        try:
+            Image.open(f).load()
+            n += 1
+        except Exception:
+            pass
+    return n
+
+
+def main():
+    a = sys.argv[1:]
+    exe = a[a.index("--blender") + 1] if "--blender" in a else os.environ.get("BLENDER", "blender")
+    env = dict(os.environ, DEMO_SAMPLES="8", DEMO_RES="240", DEMO_FRAMES=str(N))
+    tmp = Path(tempfile.mkdtemp())
+    after = tmp / "after"
+    subprocess.run([sys.executable, str(ROOT / "safe_render.py"), "--blender", exe, "--build", str(ROOT / "examples" / "demo_scene.py"),
+                    "--out", str(after), "--end", str(N), "--chunk", "6", "--engine", "CYCLES", "--device", "CPU", "--need-mb", "0",
+                    "--chaos", "3", "--chaos-kills", "2", "--chaos-seed", "1"], check=True, env=env)
+    before = tmp / "before"
+    before.mkdir()
+    # plain render of the same scene, killed once about 40% in (a driver reset, an OOM, a hung process)
+    p = subprocess.Popen([exe, "-b", str(after / "checkpoint.blend"), "-E", "CYCLES", "-o", str(before / "f_####"), "-F", "PNG",
+                          "-s", "1", "-e", str(N), "-a"], stdout=subprocess.DEVNULL, env=env)
+    while p.poll() is None and len(list(before.glob("f_*.png"))) < int(N * 0.4):
+        time.sleep(0.2)
+    p.kill()
+    p.wait()
+    time.sleep(1)
+    compose(strip(before), strip(after),
+            f"Plain blender -a, killed once: {count(before)} of {N} frames, the rest has to be found and re-run by hand",
+            f"safe_render.py with 2 kills forced mid-render: {count(after)} of {N} frames, same scene",
+            ROOT / "assets" / "before-after.png")
+
+
+if __name__ == "__main__":
+    main()
