@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/hero.png" alt="Blender를 12번 죽여도 프레임은 하나도 잃지 않아요. 실측." width="100%"></p>
+<p align="center"><img src="assets/hero.ko.png" alt="Blender를 12번 죽여도 프레임은 하나도 잃지 않아요. 실측." width="100%"></p>
 
 <p align="center"><a href="README.md">🇬🇧 English</a></p>
 
@@ -16,13 +16,13 @@
 
 <p align="center"><a href="#-설치">🚀 설치</a> · <a href="#-결과">📊 결과</a> · <a href="#%EF%B8%8F-작동-방식">⚙️ 작동 방식</a> · <a href="#%EF%B8%8F-한계">⚠️ 한계</a></p>
 
-<p align="center"><img src="assets/fig2.png" alt="그림 2 킬 4번 뒤 모든 프레임이 있음" width="100%"></p>
+<p align="center"><img src="assets/fig2.ko.png" alt="그림 2 킬 4번 뒤 모든 프레임이 있음" width="100%"></p>
 
 <p align="center"><img src="assets/demo.gif" alt="2번 죽은 렌더에서 살아남은 48프레임 데모" width="60%"><br><sub>두 번 죽인 렌더(<code>--chaos</code>)가 끝까지 만든 데모 장면 48프레임이에요. 코드로만 만든 장면이라 외부 자료가 없어요.</sub></p>
 
 ## 전후 비교
 
-<p align="center"><img src="assets/before-after.png" alt="전후 비교" width="100%"></p>
+<p align="center"><img src="assets/before-after.ko.png" alt="전후 비교" width="100%"></p>
 
 같은 24프레임 장면을 두 번 렌더했어요. 왼쪽은 중간에 한 번 죽은 일반 `blender -a`, 오른쪽은 일부러 2번 죽인 `safe_render.py`로 프레임이 모두 남았어요. 둘 다 실제 Blender 실행이고 `python analysis/before_after.py --blender <blender 경로>`로 만들어요.
 
@@ -73,10 +73,10 @@ python safe_render.py --build examples/demo_scene.py --out out --end 48 --chunk 
 - **한 번 죽을 때:** 2.4~4.1초. 대부분 Blender 시작과 장면 로딩, 그리고 렌더 중이던 프레임이에요.
 
 <table><tr>
-<td width="50%"><img src="assets/fig1.png" alt="그림 1 실행별 소요 시간"><br><sub><b>그림 1</b> 소요 시간: 정상 2번 대 킬 4번 3번 (+10~+16초).</sub></td>
-<td width="50%"><img src="assets/fig3.png" alt="그림 3 킬 한 번당 비용"><br><sub><b>그림 3</b> 킬 한 번당 추가 시간: 2.4·3.2·4.1초.</sub></td>
+<td width="50%"><img src="assets/fig1.ko.png" alt="그림 1 실행별 소요 시간"><br><sub><b>그림 1</b> 소요 시간: 정상 2번 대 킬 4번 3번 (+10~+16초).</sub></td>
+<td width="50%"><img src="assets/fig3.ko.png" alt="그림 3 킬 한 번당 비용"><br><sub><b>그림 3</b> 킬 한 번당 추가 시간: 2.4·3.2·4.1초.</sub></td>
 </tr><tr>
-<td colspan="2"><img src="assets/fig2.png" alt="그림 2 프레임 격자"><br><sub><b>그림 2</b> chaos 실행별 최종 시퀀스: 48/48 프레임, 누락 0, 중복 0.</sub></td>
+<td colspan="2"><img src="assets/fig2.ko.png" alt="그림 2 프레임 격자"><br><sub><b>그림 2</b> chaos 실행별 최종 시퀀스: 48/48 프레임, 누락 0, 중복 0.</sub></td>
 </tr></table>
 
 테스트: `python -m pytest`는 18개예요 (오프라인 17개 + 실제 헤드리스 Blender 1개, Blender가 없으면 건너뜀). 묶음 계획, 재시도 사다리, 이어받기 판정(기존·0바이트·잘린·검은 프레임), 가짜 Blender와 가짜 시계로 돌린 감시자, 옵션 해석, 잠금 파일을 확인해요.
