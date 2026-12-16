@@ -19,6 +19,13 @@ BG, PANEL, FG, DIM = (24, 24, 27), (39, 39, 42), (244, 244, 245), (161, 161, 170
 
 
 def _font(size, bold=False):
+    if KO:  # Noto Sans KR 가변 글꼴(기본이 Thin이라 굵기 지정), 없으면 아래 폴백
+        try:
+            f = ImageFont.truetype("C:/Windows/Fonts/NotoSansKR-VF.ttf", size)
+            f.set_variation_by_name("Bold" if bold else "Regular")
+            return f
+        except OSError:
+            pass
     if KO:  # Hangul-capable system font (Windows: Malgun Gothic)
         for n in ("malgunbd.ttf" if bold else "malgun.ttf", "NanumGothic.ttf", "NotoSansCJK-Regular.ttc"):
             try:
